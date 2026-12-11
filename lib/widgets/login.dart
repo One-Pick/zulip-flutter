@@ -9,6 +9,7 @@ import '../api/core.dart';
 import '../api/exception.dart';
 import '../api/model/web_auth.dart';
 import '../api/route/account.dart';
+import '../api/route/allin.dart';
 import '../api/route/realm.dart';
 import '../generated/l10n/zulip_localizations.dart';
 import '../log.dart';
@@ -16,6 +17,7 @@ import '../model/binding.dart';
 import '../model/server_support.dart';
 import '../model/store.dart';
 import 'actions.dart';
+import 'allin_login.dart';
 import 'button.dart';
 import 'dialog.dart';
 import 'home.dart';
@@ -451,12 +453,22 @@ class _LoginPageState extends State<LoginPage> {
     final colorScheme = Theme.of(context).colorScheme;
     final zulipLocalizations = ZulipLocalizations.of(context);
 
-    final externalAuthenticationMethods = widget.serverSettings.externalAuthenticationMethods;
+    // allin's chat server has no web sign-in: its one method is the token form
+    // (see FORK.md), not a button.
+    final allMethods = widget.serverSettings.externalAuthenticationMethods;
+    final allinToken = allMethods.any((m) => m.name == kAllinAuthMethod);
+    final externalAuthenticationMethods =
+      allMethods.where((m) => m.name != kAllinAuthMethod).toList();
     final emailAuthEnabled = widget.serverSettings.emailAuthEnabled;
     final ldapEnabled = widget.serverSettings.authenticationMethods.ldap;
     final showPasswordForm = emailAuthEnabled || ldapEnabled;
 
     final loginContent = Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+      if (allinToken)
+        AllinTokenForm(
+          serverSettings: widget.serverSettings,
+          setInProgress: (value) => setState(() { _inProgress = value; }),
+          onSignedIn: _tryInsertAccountAndNavigate),
       if (showPasswordForm)
         _UsernamePasswordForm(loginPageState: this),
       if (externalAuthenticationMethods.isNotEmpty) ...[

@@ -10,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:zulip/api/core.dart';
 import 'package:zulip/api/model/web_auth.dart';
 import 'package:zulip/api/route/account.dart';
+import 'package:zulip/api/route/allin.dart';
 import 'package:zulip/api/route/realm.dart';
 import 'package:zulip/model/binding.dart';
 import 'package:zulip/model/localizations.dart';
@@ -436,6 +437,63 @@ void main() {
         check(find.bySemanticsLabel(zulipLocalizations.loginMethodDividerSemanticLabel))
           .findsOne();
         debugNetworkImageHttpClientProvider = null;
+      });
+    });
+
+    group('allin token sign-in', () {
+      const company = '0b0e5b3a-6d2f-4b0e-9d58-0a6b4e5e0c11';
+      final allinMethod = ExternalAuthenticationMethod(
+        name: kAllinAuthMethod, displayName: 'allin', displayIcon: null,
+        loginUrl: '/login', signupUrl: '/login');
+      final findCompany = find.widgetWithText(TextFormField, 'Company');
+      final findToken = find.widgetWithText(TextFormField, 'Access token');
+      final findSignIn = find.widgetWithText(ElevatedButton, 'Sign in to allin');
+
+      testWidgets('shows the form, not a web-auth button', (tester) async {
+        await prepare(tester, eg.serverSettings(
+          emailAuthEnabled: false,
+          authenticationMethods: eg.authMethods(ldap: false),
+          externalAuthenticationMethods: [allinMethod]));
+        check(findCompany).findsOne();
+        check(findToken).findsOne();
+        check(findSignIn).findsOne();
+        check(find.textContaining('Sign in with')).findsNothing();
+        check(findUsernameInput).findsNothing();
+      });
+
+      testWidgets('swaps the token for an account', (tester) async {
+        await prepare(tester, eg.serverSettings(
+          emailAuthEnabled: false,
+          authenticationMethods: eg.authMethods(ldap: false),
+          externalAuthenticationMethods: [allinMethod]));
+        takeStartingRoutes();
+        await tester.enterText(findCompany, company);
+        await tester.enterText(findToken, 'the-token');
+        testBinding.globalStore.useCachedApiConnections = true;
+        connection.prepare(json: {
+          'result': 'success', 'msg': '', 'api_key': eg.selfAccount.apiKey,
+          'email': eg.selfAccount.email, 'user_id': eg.selfAccount.userId});
+        await tester.tap(findSignIn);
+        check(connection.lastRequest).isA<http.Request>()
+          ..method.equals('POST')
+          ..url.path.equals('/api/v1/jwt/fetch_api_key')
+          ..bodyFields.deepEquals({'token': 'the-token'});
+        await tester.idle();
+        checkMatchesAccount(testBinding.globalStore.accounts.single,
+          eg.selfAccount);
+      });
+
+      testWidgets('refuses a company that is not an id, with no request', (tester) async {
+        await prepare(tester, eg.serverSettings(
+          emailAuthEnabled: false,
+          authenticationMethods: eg.authMethods(ldap: false),
+          externalAuthenticationMethods: [allinMethod]));
+        await tester.enterText(findCompany, 'acme');
+        await tester.enterText(findToken, 'the-token');
+        await tester.tap(findSignIn);
+        await tester.pump();
+        check(find.textContaining('A company id')).findsAny();
+        check(testBinding.globalStore.accounts).isEmpty();
       });
     });
 
