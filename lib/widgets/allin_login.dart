@@ -60,7 +60,11 @@ class _AllinTokenFormState extends State<AllinTokenForm> {
   String? _validateToken(String? value) =>
     (value ?? '').trim().isEmpty ? 'Paste the access token' : null;
 
+  /// Whether a request is out: a second submission waits for the first.
+  bool _busy = false;
+
   Future<void> _submit() async {
+    if (_busy) return;
     final context = _partyKey.currentContext!;
     final partyValid = _partyKey.currentState!.validate();
     final tokenValid = _tokenKey.currentState!.validate();
@@ -68,6 +72,7 @@ class _AllinTokenFormState extends State<AllinTokenForm> {
     final party = _partyKey.currentState!.value!.trim();
     final token = _tokenKey.currentState!.value!.trim();
 
+    setState(() => _busy = true);
     widget.setInProgress(true);
     try {
       final FetchApiKeyResult result;
@@ -96,7 +101,10 @@ class _AllinTokenFormState extends State<AllinTokenForm> {
       await widget.onSignedIn(
         email: result.email, apiKey: result.apiKey, userId: result.userId);
     } finally {
-      if (mounted) widget.setInProgress(false);
+      if (mounted) {
+        setState(() => _busy = false);
+        widget.setInProgress(false);
+      }
     }
   }
 
@@ -133,7 +141,7 @@ class _AllinTokenFormState extends State<AllinTokenForm> {
           helper: 'An allin access token (from auth-service)')),
       const SizedBox(height: 8),
       ElevatedButton(
-        onPressed: _submit,
+        onPressed: _busy ? null : _submit,
         child: const Text('Sign in to allin')),
     ]);
   }
