@@ -96,7 +96,7 @@ class _AllinTokenFormState extends State<AllinTokenForm> {
       await widget.onSignedIn(
         email: result.email, apiKey: result.apiKey, userId: result.userId);
     } finally {
-      widget.setInProgress(false);
+      if (mounted) widget.setInProgress(false);
     }
   }
 

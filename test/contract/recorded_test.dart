@@ -160,6 +160,10 @@ void main() {
       await store.handleEvent(event);
     }
     check(store.selfUserId).equals(selfUserId);
+    if (level >= 334) {
+      check(snapshot.realmEmptyTopicDisplayName).isNotNull();
+    }
+    check(store.processTopicLikeServer(_anyTopic)).equals(_anyTopic);
     store.dispose();
   });
 }
