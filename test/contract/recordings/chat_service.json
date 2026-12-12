@@ -52,7 +52,7 @@
       "body": {
         "avatar_url": "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23b0b7c3'/%3E%3C/svg%3E",
         "avatar_version": 1,
-        "date_joined": "2026-12-11T09:14:24.899555Z",
+        "date_joined": "2026-12-12T09:12:01.636472Z",
         "delivery_email": "ann@acme.test",
         "email": "ann@acme.test",
         "full_name": "ANN",
@@ -84,7 +84,7 @@
             "avatar_version": 1,
             "bot_owner_id": null,
             "bot_type": null,
-            "date_joined": "2026-12-11T09:14:24.899555Z",
+            "date_joined": "2026-12-12T09:12:01.636472Z",
             "delivery_email": "ann@acme.test",
             "email": "ann@acme.test",
             "full_name": "ANN",
@@ -105,7 +105,7 @@
             "avatar_version": 1,
             "bot_owner_id": null,
             "bot_type": null,
-            "date_joined": "2026-12-11T09:14:24.956028Z",
+            "date_joined": "2026-12-12T09:12:01.697369Z",
             "delivery_email": "bob@acme.test",
             "email": "bob@acme.test",
             "full_name": "BOB",
@@ -140,7 +140,7 @@
           "avatar_version": 1,
           "bot_owner_id": null,
           "bot_type": null,
-          "date_joined": "2026-12-11T09:14:24.899555Z",
+          "date_joined": "2026-12-12T09:12:01.636472Z",
           "delivery_email": "ann@acme.test",
           "email": "ann@acme.test",
           "full_name": "ANN",
@@ -181,7 +181,7 @@
             "can_send_message_group": 7,
             "can_subscribe_group": 1,
             "creator_id": null,
-            "date_created": 1796980464,
+            "date_created": 1797066721,
             "default_push_notifications": false,
             "description": "General discussion for everyone",
             "first_message_id": null,
@@ -217,7 +217,7 @@
         "result": "success",
         "subscribed": {
           "ann@acme.test": [
-            "conformance-cfded852"
+            "conformance-1851be88"
           ]
         },
         "unauthorized": []
@@ -225,7 +225,7 @@
       "method": "POST",
       "name": "make a channel",
       "params": {
-        "subscriptions": "[{\"description\":\"made by chat-validate\",\"name\":\"conformance-cfded852\"}]"
+        "subscriptions": "[{\"description\":\"made by chat-validate\",\"name\":\"conformance-1851be88\"}]"
       },
       "path": "/users/me/subscriptions",
       "status": 200
@@ -239,7 +239,7 @@
       "method": "GET",
       "name": "channel id",
       "params": {
-        "stream": "conformance-cfded852"
+        "stream": "conformance-1851be88"
       },
       "path": "/get_stream_id",
       "status": 200
@@ -269,7 +269,7 @@
             "can_subscribe_group": 1,
             "color": "#c2c2c2",
             "creator_id": 1,
-            "date_created": 1796980465,
+            "date_created": 1797066722,
             "default_push_notifications": false,
             "description": "made by chat-validate",
             "desktop_notifications": null,
@@ -285,7 +285,7 @@
             "is_recently_active": true,
             "is_web_public": false,
             "message_retention_days": null,
-            "name": "conformance-cfded852",
+            "name": "conformance-1851be88",
             "pin_to_top": false,
             "push_notifications": null,
             "rendered_description": "<p>made by chat-validate</p>",
@@ -315,7 +315,7 @@
             "can_subscribe_group": 1,
             "color": "#c2c2c2",
             "creator_id": null,
-            "date_created": 1796980464,
+            "date_created": 1797066721,
             "default_push_notifications": false,
             "description": "General discussion for everyone",
             "desktop_notifications": null,
@@ -360,8 +360,8 @@
     {
       "body": {
         "id": 1,
-        "message_link": "[#conformance-cfded852 > checks @ 💬](http://chat.test/#narrow/channel/2-conformance-cfded852/topic/checks/near/1)",
-        "message_url": "http://chat.test/#narrow/channel/2-conformance-cfded852/topic/checks/near/1",
+        "message_link": "[#conformance-1851be88 > checks @ 💬](http://chat.test/#narrow/channel/2-conformance-1851be88/topic/checks/near/1)",
+        "message_url": "http://chat.test/#narrow/channel/2-conformance-1851be88/topic/checks/near/1",
         "msg": "",
         "result": "success"
       },
@@ -369,7 +369,7 @@
       "name": "send to a channel",
       "params": {
         "content": "hello & <b>welcome</b>",
-        "to": "conformance-cfded852",
+        "to": "conformance-1851be88",
         "topic": "checks",
         "type": "stream"
       },
@@ -407,7 +407,7 @@
             "client": "allin",
             "content": "<p>hello &amp; &lt;b&gt;welcome&lt;/b&gt;</p>",
             "content_type": "text/html",
-            "display_recipient": "conformance-cfded852",
+            "display_recipient": "conformance-1851be88",
             "flags": [
               "read"
             ],
@@ -422,7 +422,7 @@
             "stream_id": 2,
             "subject": "checks",
             "submessages": [],
-            "timestamp": 1796980465,
+            "timestamp": 1797066722,
             "topic_links": [],
             "type": "stream"
           }
@@ -434,7 +434,7 @@
       "name": "read the channel",
       "params": {
         "anchor": "newest",
-        "narrow": "[{\"operand\":\"conformance-cfded852\",\"operator\":\"channel\"}]",
+        "narrow": "[{\"operand\":\"conformance-1851be88\",\"operator\":\"channel\"}]",
         "num_after": "0",
         "num_before": "10"
       },
@@ -467,14 +467,14 @@
             "id": 2,
             "is_me_message": false,
             "reactions": [],
-            "recipient_id": 7716175007,
+            "recipient_id": 6662547420,
             "sender_email": "ann@acme.test",
             "sender_full_name": "ANN",
             "sender_id": 1,
             "sender_realm_str": "",
             "subject": "",
             "submessages": [],
-            "timestamp": 1796980465,
+            "timestamp": 1797066722,
             "topic_links": [],
             "type": "private"
           }
@@ -500,7 +500,7 @@
           "client": "allin",
           "content": "<p>hello &amp; &lt;b&gt;welcome&lt;/b&gt;</p>",
           "content_type": "text/html",
-          "display_recipient": "conformance-cfded852",
+          "display_recipient": "conformance-1851be88",
           "flags": [
             "read"
           ],
@@ -515,7 +515,7 @@
           "stream_id": 2,
           "subject": "checks",
           "submessages": [],
-          "timestamp": 1796980465,
+          "timestamp": 1797066722,
           "topic_links": [],
           "type": "stream"
         },
@@ -619,7 +619,7 @@
         "never_subscribed": [],
         "presence_last_update_id": 7,
         "presences": {},
-        "queue_id": "362811ba32cdd01d:0",
+        "queue_id": "95daf2abf23720d3:0",
         "realm_allow_message_editing": true,
         "realm_can_access_all_users_group": 7,
         "realm_can_add_custom_emoji_group": 6,
@@ -643,17 +643,19 @@
         "realm_can_set_topics_policy_group": 6,
         "realm_can_summarize_topics_group": 7,
         "realm_create_multiuse_invite_group": 3,
-        "realm_date_created": 1796980464,
+        "realm_date_created": 1797066721,
         "realm_default_external_accounts": {},
         "realm_description": "",
         "realm_direct_message_initiator_group": 7,
         "realm_direct_message_permission_group": 7,
+        "realm_empty_topic_display_name": "general chat",
         "realm_enable_read_receipts": true,
         "realm_icon_source": "G",
         "realm_icon_url": "",
         "realm_message_content_delete_limit_seconds": 600,
         "realm_message_content_edit_limit_seconds": 600,
         "realm_message_edit_history_visibility_policy": "all",
+        "realm_message_retention_days": -1,
         "realm_moderation_request_channel_id": -1,
         "realm_name": "acme",
         "realm_non_active_users": [],
@@ -668,7 +670,7 @@
             "can_mention_group": 1,
             "can_remove_members_group": 1,
             "creator_id": null,
-            "date_created": 1796980465,
+            "date_created": 1797066722,
             "deactivated": false,
             "description": "Nobody",
             "direct_subgroup_ids": [],
@@ -685,7 +687,7 @@
             "can_mention_group": 1,
             "can_remove_members_group": 1,
             "creator_id": null,
-            "date_created": 1796980465,
+            "date_created": 1797066722,
             "deactivated": false,
             "description": "Owners of this organization",
             "direct_subgroup_ids": [],
@@ -702,7 +704,7 @@
             "can_mention_group": 1,
             "can_remove_members_group": 1,
             "creator_id": null,
-            "date_created": 1796980465,
+            "date_created": 1797066722,
             "deactivated": false,
             "description": "Administrators of this organization, including owners",
             "direct_subgroup_ids": [
@@ -723,7 +725,7 @@
             "can_mention_group": 1,
             "can_remove_members_group": 1,
             "creator_id": null,
-            "date_created": 1796980465,
+            "date_created": 1797066722,
             "deactivated": false,
             "description": "Moderators of this organization, including administrators",
             "direct_subgroup_ids": [
@@ -742,7 +744,7 @@
             "can_mention_group": 1,
             "can_remove_members_group": 1,
             "creator_id": null,
-            "date_created": 1796980465,
+            "date_created": 1797066722,
             "deactivated": false,
             "description": "Members of this organization, not including new accounts and guests",
             "direct_subgroup_ids": [
@@ -761,7 +763,7 @@
             "can_mention_group": 1,
             "can_remove_members_group": 1,
             "creator_id": null,
-            "date_created": 1796980465,
+            "date_created": 1797066722,
             "deactivated": false,
             "description": "Members of this organization, not including guests",
             "direct_subgroup_ids": [
@@ -783,7 +785,7 @@
             "can_mention_group": 1,
             "can_remove_members_group": 1,
             "creator_id": null,
-            "date_created": 1796980465,
+            "date_created": 1797066722,
             "deactivated": false,
             "description": "Everyone in this organization, including guests",
             "direct_subgroup_ids": [
@@ -804,7 +806,7 @@
             "avatar_version": 1,
             "bot_owner_id": null,
             "bot_type": null,
-            "date_joined": "2026-12-11T09:14:24.899555Z",
+            "date_joined": "2026-12-12T09:12:01.636472Z",
             "delivery_email": "ann@acme.test",
             "email": "ann@acme.test",
             "full_name": "ANN",
@@ -825,7 +827,7 @@
             "avatar_version": 1,
             "bot_owner_id": null,
             "bot_type": null,
-            "date_joined": "2026-12-11T09:14:24.956028Z",
+            "date_joined": "2026-12-12T09:12:01.697369Z",
             "delivery_email": "bob@acme.test",
             "email": "bob@acme.test",
             "full_name": "BOB",
@@ -849,7 +851,7 @@
         "server_emoji_data_url": "http://chat.test/static/generated/emoji/emoji_codes.json",
         "server_presence_offline_threshold_seconds": 140,
         "server_presence_ping_interval_seconds": 60,
-        "server_timestamp": 1796980466,
+        "server_timestamp": 1797066722,
         "server_typing_started_expiry_period_milliseconds": 15000,
         "server_typing_started_wait_period_milliseconds": 10000,
         "server_typing_stopped_wait_period_milliseconds": 5000,
@@ -875,7 +877,7 @@
             "can_send_message_group": 7,
             "can_subscribe_group": 1,
             "creator_id": 1,
-            "date_created": 1796980465,
+            "date_created": 1797066722,
             "default_push_notifications": false,
             "description": "made by chat-validate",
             "first_message_id": 1,
@@ -887,7 +889,7 @@
             "is_recently_active": true,
             "is_web_public": false,
             "message_retention_days": null,
-            "name": "conformance-cfded852",
+            "name": "conformance-1851be88",
             "rendered_description": "<p>made by chat-validate</p>",
             "stream_id": 2,
             "stream_post_policy": 1,
@@ -908,7 +910,7 @@
             "can_send_message_group": 7,
             "can_subscribe_group": 1,
             "creator_id": null,
-            "date_created": 1796980464,
+            "date_created": 1797066721,
             "default_push_notifications": false,
             "description": "General discussion for everyone",
             "first_message_id": null,
@@ -950,7 +952,7 @@
             "can_subscribe_group": 1,
             "color": "#c2c2c2",
             "creator_id": 1,
-            "date_created": 1796980465,
+            "date_created": 1797066722,
             "default_push_notifications": false,
             "description": "made by chat-validate",
             "desktop_notifications": null,
@@ -966,7 +968,7 @@
             "is_recently_active": true,
             "is_web_public": false,
             "message_retention_days": null,
-            "name": "conformance-cfded852",
+            "name": "conformance-1851be88",
             "pin_to_top": false,
             "push_notifications": null,
             "rendered_description": "<p>made by chat-validate</p>",
@@ -996,7 +998,7 @@
             "can_subscribe_group": 1,
             "color": "#c2c2c2",
             "creator_id": null,
-            "date_created": 1796980464,
+            "date_created": 1797066721,
             "default_push_notifications": false,
             "description": "General discussion for everyone",
             "desktop_notifications": null,
@@ -1076,7 +1078,7 @@
         "never_subscribed": [],
         "presence_last_update_id": 7,
         "presences": {},
-        "queue_id": "3da9d66b598a238c:1",
+        "queue_id": "dc9435c04b0da60e:1",
         "realm_allow_message_editing": true,
         "realm_bots": [],
         "realm_can_access_all_users_group": 7,
@@ -1101,7 +1103,7 @@
         "realm_can_set_topics_policy_group": 6,
         "realm_can_summarize_topics_group": 7,
         "realm_create_multiuse_invite_group": 3,
-        "realm_date_created": 1796980464,
+        "realm_date_created": 1797066721,
         "realm_default_external_accounts": {},
         "realm_default_stream_groups": [],
         "realm_default_streams": [
@@ -1112,6 +1114,7 @@
         "realm_direct_message_permission_group": 7,
         "realm_embedded_bots": [],
         "realm_emoji": {},
+        "realm_empty_topic_display_name": "general chat",
         "realm_enable_read_receipts": true,
         "realm_icon_source": "G",
         "realm_icon_url": "",
@@ -1128,6 +1131,7 @@
         "realm_message_content_delete_limit_seconds": 600,
         "realm_message_content_edit_limit_seconds": 600,
         "realm_message_edit_history_visibility_policy": "all",
+        "realm_message_retention_days": -1,
         "realm_moderation_request_channel_id": -1,
         "realm_name": "acme",
         "realm_non_active_users": [],
@@ -1143,7 +1147,7 @@
             "can_mention_group": 1,
             "can_remove_members_group": 1,
             "creator_id": null,
-            "date_created": 1796980465,
+            "date_created": 1797066722,
             "deactivated": false,
             "description": "Nobody",
             "direct_subgroup_ids": [],
@@ -1160,7 +1164,7 @@
             "can_mention_group": 1,
             "can_remove_members_group": 1,
             "creator_id": null,
-            "date_created": 1796980465,
+            "date_created": 1797066722,
             "deactivated": false,
             "description": "Owners of this organization",
             "direct_subgroup_ids": [],
@@ -1177,7 +1181,7 @@
             "can_mention_group": 1,
             "can_remove_members_group": 1,
             "creator_id": null,
-            "date_created": 1796980465,
+            "date_created": 1797066722,
             "deactivated": false,
             "description": "Administrators of this organization, including owners",
             "direct_subgroup_ids": [
@@ -1198,7 +1202,7 @@
             "can_mention_group": 1,
             "can_remove_members_group": 1,
             "creator_id": null,
-            "date_created": 1796980465,
+            "date_created": 1797066722,
             "deactivated": false,
             "description": "Moderators of this organization, including administrators",
             "direct_subgroup_ids": [
@@ -1217,7 +1221,7 @@
             "can_mention_group": 1,
             "can_remove_members_group": 1,
             "creator_id": null,
-            "date_created": 1796980465,
+            "date_created": 1797066722,
             "deactivated": false,
             "description": "Members of this organization, not including new accounts and guests",
             "direct_subgroup_ids": [
@@ -1236,7 +1240,7 @@
             "can_mention_group": 1,
             "can_remove_members_group": 1,
             "creator_id": null,
-            "date_created": 1796980465,
+            "date_created": 1797066722,
             "deactivated": false,
             "description": "Members of this organization, not including guests",
             "direct_subgroup_ids": [
@@ -1258,7 +1262,7 @@
             "can_mention_group": 1,
             "can_remove_members_group": 1,
             "creator_id": null,
-            "date_created": 1796980465,
+            "date_created": 1797066722,
             "deactivated": false,
             "description": "Everyone in this organization, including guests",
             "direct_subgroup_ids": [
@@ -1279,7 +1283,7 @@
             "avatar_version": 1,
             "bot_owner_id": null,
             "bot_type": null,
-            "date_joined": "2026-12-11T09:14:24.899555Z",
+            "date_joined": "2026-12-12T09:12:01.636472Z",
             "delivery_email": "ann@acme.test",
             "email": "ann@acme.test",
             "full_name": "ANN",
@@ -1300,7 +1304,7 @@
             "avatar_version": 1,
             "bot_owner_id": null,
             "bot_type": null,
-            "date_joined": "2026-12-11T09:14:24.956028Z",
+            "date_joined": "2026-12-12T09:12:01.697369Z",
             "delivery_email": "bob@acme.test",
             "email": "bob@acme.test",
             "full_name": "BOB",
@@ -1333,7 +1337,7 @@
         "server_emoji_data_url": "http://chat.test/static/generated/emoji/emoji_codes.json",
         "server_presence_offline_threshold_seconds": 140,
         "server_presence_ping_interval_seconds": 60,
-        "server_timestamp": 1796980466,
+        "server_timestamp": 1797066723,
         "server_typing_started_expiry_period_milliseconds": 15000,
         "server_typing_started_wait_period_milliseconds": 10000,
         "server_typing_stopped_wait_period_milliseconds": 5000,
@@ -1359,7 +1363,7 @@
             "can_send_message_group": 7,
             "can_subscribe_group": 1,
             "creator_id": 1,
-            "date_created": 1796980465,
+            "date_created": 1797066722,
             "default_push_notifications": false,
             "description": "made by chat-validate",
             "first_message_id": 1,
@@ -1371,7 +1375,7 @@
             "is_recently_active": true,
             "is_web_public": false,
             "message_retention_days": null,
-            "name": "conformance-cfded852",
+            "name": "conformance-1851be88",
             "rendered_description": "<p>made by chat-validate</p>",
             "stream_id": 2,
             "stream_post_policy": 1,
@@ -1392,7 +1396,7 @@
             "can_send_message_group": 7,
             "can_subscribe_group": 1,
             "creator_id": null,
-            "date_created": 1796980464,
+            "date_created": 1797066721,
             "default_push_notifications": false,
             "description": "General discussion for everyone",
             "first_message_id": null,
@@ -1434,7 +1438,7 @@
             "can_subscribe_group": 1,
             "color": "#c2c2c2",
             "creator_id": 1,
-            "date_created": 1796980465,
+            "date_created": 1797066722,
             "default_push_notifications": false,
             "description": "made by chat-validate",
             "desktop_notifications": null,
@@ -1450,7 +1454,7 @@
             "is_recently_active": true,
             "is_web_public": false,
             "message_retention_days": null,
-            "name": "conformance-cfded852",
+            "name": "conformance-1851be88",
             "pin_to_top": false,
             "push_notifications": null,
             "rendered_description": "<p>made by chat-validate</p>",
@@ -1480,7 +1484,7 @@
             "can_subscribe_group": 1,
             "color": "#c2c2c2",
             "creator_id": null,
-            "date_created": 1796980464,
+            "date_created": 1797066721,
             "default_push_notifications": false,
             "description": "General discussion for everyone",
             "desktop_notifications": null,
@@ -1610,8 +1614,8 @@
     {
       "body": {
         "id": 3,
-        "message_link": "[#conformance-cfded852 > checks @ 💬](http://chat.test/#narrow/channel/2-conformance-cfded852/topic/checks/near/3)",
-        "message_url": "http://chat.test/#narrow/channel/2-conformance-cfded852/topic/checks/near/3",
+        "message_link": "[#conformance-1851be88 > checks @ 💬](http://chat.test/#narrow/channel/2-conformance-1851be88/topic/checks/near/3)",
+        "message_url": "http://chat.test/#narrow/channel/2-conformance-1851be88/topic/checks/near/3",
         "msg": "",
         "result": "success"
       },
@@ -1619,7 +1623,7 @@
       "name": "send after registering",
       "params": {
         "content": "after register",
-        "to": "conformance-cfded852",
+        "to": "conformance-1851be88",
         "topic": "checks",
         "type": "stream"
       },
@@ -1661,7 +1665,7 @@
           {
             "content": "after register",
             "rendered_content": "<p>after register</p>",
-            "timestamp": 1796980466,
+            "timestamp": 1797066722,
             "topic": "checks",
             "user_id": 1
           },
@@ -1671,7 +1675,7 @@
             "prev_content": "after register",
             "prev_rendered_content": "<p>after register</p>",
             "rendered_content": "<p>edited after register</p>",
-            "timestamp": 1796980467,
+            "timestamp": 1797066723,
             "topic": "checks",
             "user_id": 1
           }
@@ -1726,8 +1730,8 @@
       "name": "make a bot",
       "params": {
         "bot_type": "1",
-        "full_name": "Bot cfded852",
-        "short_name": "bot-cfded852"
+        "full_name": "Bot 1851be88",
+        "short_name": "bot-1851be88"
       },
       "path": "/bots",
       "status": 200
@@ -1742,8 +1746,8 @@
             "default_all_public_streams": false,
             "default_events_register_stream": null,
             "default_sending_stream": null,
-            "email": "bot-cfded852-bot@chat.test",
-            "full_name": "Bot cfded852",
+            "email": "bot-1851be88-bot@chat.test",
+            "full_name": "Bot 1851be88",
             "is_active": true,
             "owner_id": 1,
             "services": [],
@@ -1825,12 +1829,12 @@
         "presence_last_update_id": 19,
         "presences": {
           "1": {
-            "active_timestamp": 1796980467,
-            "idle_timestamp": 1796980465
+            "active_timestamp": 1797066723,
+            "idle_timestamp": 1797066722
           }
         },
         "result": "success",
-        "server_timestamp": 1796980467
+        "server_timestamp": 1797066723
       },
       "method": "POST",
       "name": "presence",
@@ -1875,10 +1879,10 @@
               "avatar_version": 1,
               "bot_owner_id": 1,
               "bot_type": 1,
-              "date_joined": "2026-12-11T09:14:26.746886Z",
-              "delivery_email": "bot-cfded852-bot@chat.test",
-              "email": "bot-cfded852-bot@chat.test",
-              "full_name": "Bot cfded852",
+              "date_joined": "2026-12-12T09:12:02.845276Z",
+              "delivery_email": "bot-1851be88-bot@chat.test",
+              "email": "bot-1851be88-bot@chat.test",
+              "full_name": "Bot 1851be88",
               "is_active": true,
               "is_admin": false,
               "is_bot": true,
@@ -1931,8 +1935,8 @@
             "id": 19,
             "presences": {
               "1": {
-                "active_timestamp": 1796980467,
-                "idle_timestamp": 1796980465
+                "active_timestamp": 1797066723,
+                "idle_timestamp": 1797066722
               }
             },
             "type": "presence"
@@ -1948,7 +1952,7 @@
           }
         ],
         "msg": "",
-        "queue_id": "362811ba32cdd01d:0",
+        "queue_id": "95daf2abf23720d3:0",
         "result": "success"
       },
       "method": "GET",
@@ -1956,7 +1960,7 @@
       "params": {
         "dont_block": "true",
         "last_event_id": "7",
-        "queue_id": "362811ba32cdd01d:0"
+        "queue_id": "95daf2abf23720d3:0"
       },
       "path": "/events",
       "status": 200
@@ -1969,7 +1973,7 @@
       "method": "DELETE",
       "name": "delete the queue",
       "params": {
-        "queue_id": "362811ba32cdd01d:0"
+        "queue_id": "95daf2abf23720d3:0"
       },
       "path": "/events",
       "status": 200
@@ -1995,10 +1999,10 @@
               "avatar_version": 1,
               "bot_owner_id": 1,
               "bot_type": 1,
-              "date_joined": "2026-12-11T09:14:26.746886Z",
-              "delivery_email": "bot-cfded852-bot@chat.test",
-              "email": "bot-cfded852-bot@chat.test",
-              "full_name": "Bot cfded852",
+              "date_joined": "2026-12-12T09:12:02.845276Z",
+              "delivery_email": "bot-1851be88-bot@chat.test",
+              "email": "bot-1851be88-bot@chat.test",
+              "full_name": "Bot 1851be88",
               "is_active": true,
               "is_admin": false,
               "is_bot": true,
@@ -2067,10 +2071,10 @@
                 "client": "website",
                 "pushable": false,
                 "status": "active",
-                "timestamp": 1796980467
+                "timestamp": 1797066723
               }
             },
-            "server_timestamp": 1796980466.937325,
+            "server_timestamp": 1797066722.977607,
             "type": "presence",
             "user_id": 1
           },
@@ -2085,7 +2089,7 @@
           }
         ],
         "msg": "",
-        "queue_id": "3da9d66b598a238c:1",
+        "queue_id": "dc9435c04b0da60e:1",
         "result": "success"
       },
       "method": "GET",
@@ -2093,7 +2097,7 @@
       "params": {
         "dont_block": "true",
         "last_event_id": "7",
-        "queue_id": "3da9d66b598a238c:1"
+        "queue_id": "dc9435c04b0da60e:1"
       },
       "path": "/events",
       "status": 200
@@ -2106,7 +2110,7 @@
       "method": "DELETE",
       "name": "delete the mobile app's queue",
       "params": {
-        "queue_id": "3da9d66b598a238c:1"
+        "queue_id": "dc9435c04b0da60e:1"
       },
       "path": "/events",
       "status": 200
@@ -2117,14 +2121,14 @@
         "msg": "",
         "not_removed": [],
         "removed": [
-          "conformance-cfded852"
+          "conformance-1851be88"
         ],
         "result": "success"
       },
       "method": "DELETE",
       "name": "leave the channel",
       "params": {
-        "subscriptions": "[\"conformance-cfded852\"]"
+        "subscriptions": "[\"conformance-1851be88\"]"
       },
       "path": "/users/me/subscriptions",
       "status": 200
@@ -2132,13 +2136,13 @@
     {
       "body": {
         "code": "BAD_REQUEST",
-        "msg": "Invalid channel name 'no-such-channel-conformance-cfded852'",
+        "msg": "Invalid channel name 'no-such-channel-conformance-1851be88'",
         "result": "error"
       },
       "method": "GET",
       "name": "an error has Zulip's shape",
       "params": {
-        "stream": "no-such-channel-conformance-cfded852"
+        "stream": "no-such-channel-conformance-1851be88"
       },
       "path": "/get_stream_id",
       "status": 400
