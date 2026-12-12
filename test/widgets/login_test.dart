@@ -483,6 +483,32 @@ void main() {
           eg.selfAccount);
       });
 
+      testWidgets('sends one request however often the button is pressed', (tester) async {
+        await prepare(tester, eg.serverSettings(
+          emailAuthEnabled: false,
+          authenticationMethods: eg.authMethods(ldap: false),
+          externalAuthenticationMethods: [allinMethod]));
+        takeStartingRoutes();
+        await tester.enterText(findCompany, company);
+        await tester.enterText(findToken, 'the-token');
+        testBinding.globalStore.useCachedApiConnections = true;
+        connection.prepare(delay: const Duration(seconds: 1), httpStatus: 401,
+          json: {'result': 'error', 'code': 'UNAUTHORIZED', 'msg': 'No'});
+        await tester.tap(findSignIn);
+        await tester.pump();
+        // While the request is out, the button is off, and so is the keyboard's "go".
+        check(tester.widget<ElevatedButton>(findSignIn).onPressed).isNull();
+        await tester.tap(findSignIn, warnIfMissed: false);
+        await tester.testTextInput.receiveAction(TextInputAction.go);
+        await tester.pump(const Duration(seconds: 2));
+        check(connection.takeRequests()).length.equals(1);
+        // The refusal is told, and the form can be sent again.
+        await tester.tap(find.byWidget(
+          checkErrorDialog(tester, expectedTitle: 'Login failed')));
+        await tester.pump();
+        check(tester.widget<ElevatedButton>(findSignIn).onPressed).isNotNull();
+      });
+
       testWidgets('refuses a company that is not an id, with no request', (tester) async {
         await prepare(tester, eg.serverSettings(
           emailAuthEnabled: false,
